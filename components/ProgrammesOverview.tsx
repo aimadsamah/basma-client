@@ -202,7 +202,9 @@ const ProgrammesOverview = async () => {
                         className="flex items-start gap-2.5 text-xs text-slate-700 sm:text-sm"
                       >
                         <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600" />
-                        <span><LocalizedText text={item} /></span>
+                        <span>
+                          <LocalizedText text={item} />
+                        </span>
                       </li>
                     ))}
                   </ul>
@@ -213,7 +215,9 @@ const ProgrammesOverview = async () => {
                     href={`/inscription?program=${encodeURIComponent(program.slug)}`}
                     className="inline-flex items-center gap-1.5 text-xs font-semibold text-emerald-700 transition hover:text-emerald-800 sm:text-sm"
                   >
-                    <span><LocalizedText text="Demander des infos" /></span>
+                    <span>
+                      <LocalizedText text="Demander des infos" />
+                    </span>
                     <span className="transition-transform duration-200 group-hover:translate-x-1">
                       →
                     </span>

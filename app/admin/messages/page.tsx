@@ -12,8 +12,8 @@ interface ContactMessage {
   createdAt: string;
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
-const MESSAGES_URL = `${API_URL}/api/messages`;
+const API_URL = "/api";
+const MESSAGES_URL = `${API_URL}/messages`;
 
 function formatDate(value: string) {
   const date = new Date(value);

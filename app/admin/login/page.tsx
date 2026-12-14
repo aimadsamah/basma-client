@@ -5,7 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
 import IslamicPatternBg from "@/components/IslamicPatternBg";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const API_URL = "/api";
 const LoginForm = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
@@ -23,7 +23,7 @@ const LoginForm = () => {
     setLoading(true);
 
     try {
-      const res = await fetch(`${API_URL}/api/auth/login`, {
+      const res = await fetch(`${API_URL}/auth/login`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include", // Obligatoire pour enregistrer le cookie HttpOnly basma_admin_token

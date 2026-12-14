@@ -28,8 +28,8 @@ interface ApiInscription {
   createdAt: string;
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
-const INSCRIPTIONS_URL = `${API_URL}/api/inscriptions`;
+const API_URL = "/api";
+const INSCRIPTIONS_URL = `${API_URL}/inscriptions`;
 
 const API_TO_UI_STATUS: Record<string, InscriptionStatus> = {
   pending: "en_attente",

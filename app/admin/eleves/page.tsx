@@ -51,9 +51,9 @@ interface StudentRecord {
   month: string;
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
-const STUDENTS_URL = `${API_URL}/api/students`;
-const PROGRAMS_URL = `${API_URL}/api/programs`;
+const API_URL = "/api";
+const STUDENTS_URL = `${API_URL}/students`;
+const PROGRAMS_URL = `${API_URL}/programs`;
 
 function toApiGender(gender: "garcon" | "fille"): ApiGender {
   return gender === "garcon" ? "male" : "female";

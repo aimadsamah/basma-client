@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const API_URL = "/api";
 
 interface ApiInscriptionSummary {
   status?: string;
@@ -22,7 +22,7 @@ const AdminSidebar = () => {
 
     const fetchPendingCount = async () => {
       try {
-        const res = await fetch(`${API_URL}/api/inscriptions`, {
+        const res = await fetch(`${API_URL}/inscriptions`, {
           signal: controller.signal,
           credentials: "include",
         });
@@ -128,7 +128,7 @@ const AdminSidebar = () => {
     setIsLoggingOut(true);
 
     try {
-      await fetch(`${API_URL}/api/auth/logout`, {
+      await fetch(`${API_URL}/auth/logout`, {
         method: "POST",
         credentials: "include",
       });
