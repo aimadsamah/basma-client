@@ -1,0 +1,260 @@
+"use client";
+
+import { useCallback, useEffect, useState } from "react";
+import StatsCards from "@/components/admin/StatsCards";
+import InscriptionsTable from "@/components/admin/InscriptionsTable";
+import { InscriptionRequest, InscriptionStatus } from "@/types/admin";
+
+type ApiInscriptionStatus = "pending" | "contacted" | "approved" | "cancelled";
+
+interface ApiProgramRef {
+  _id: string;
+  slug?: string;
+  title?: string;
+  monthlyFee?: number;
+}
+
+interface ApiInscription {
+  _id: string;
+  fullName: string;
+  gender: "male" | "female" | "garcon" | "fille";
+  age: number;
+  phone: string;
+  program: string;
+  programId?: ApiProgramRef | null;
+  programLabel?: string;
+  status: ApiInscriptionStatus | InscriptionStatus | string;
+  createdAt: string;
+}
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
+const INSCRIPTIONS_URL = `${API_URL}/api/inscriptions`;
+
+const API_TO_UI_STATUS: Record<string, InscriptionStatus> = {
+  pending: "en_attente",
+  contacted: "contacte",
+  approved: "valide",
+  cancelled: "annule",
+  en_attente: "en_attente",
+  contacte: "contacte",
+  valide: "valide",
+  annule: "annule",
+};
+
+const UI_TO_API_STATUS: Record<InscriptionStatus, ApiInscriptionStatus> = {
+  en_attente: "pending",
+  contacte: "contacted",
+  valide: "approved",
+  annule: "cancelled",
+};
+
+function normalizeStatus(status: string): InscriptionStatus {
+  return API_TO_UI_STATUS[status] ?? "en_attente";
+}
+
+function formatDate(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleDateString("fr-DZ", {
+    day: "2-digit",
+    month: "2-digit",
+    year: "numeric",
+  });
+}
+
+function normalizeInscription(item: ApiInscription): InscriptionRequest {
+  const normalizedGender =
+    item.gender === "male"
+      ? "garcon"
+      : item.gender === "female"
+        ? "fille"
+        : item.gender;
+
+  return {
+    id: item._id,
+    fullName: item.fullName,
+    gender: normalizedGender,
+    age: item.age,
+    phone: item.phone,
+    program: item.programId?.slug || item.program,
+    programLabel: item.programLabel || item.programId?.title || item.program,
+    status: normalizeStatus(item.status),
+    createdAt: formatDate(item.createdAt),
+  };
+}
+
+export default function InscriptionsAdminPage() {
+  const [requests, setRequests] = useState<InscriptionRequest[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
+  const [feedback, setFeedback] = useState<string | null>(null);
+
+  const loadInscriptions = useCallback(async (signal?: AbortSignal) => {
+    setLoading(true);
+    setError(null);
+
+    try {
+      const res = await fetch(INSCRIPTIONS_URL, {
+        signal,
+        credentials: "include",
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => null);
+        throw new Error(errData?.error || `HTTP ${res.status}`);
+      }
+
+      const data = (await res.json()) as ApiInscription[];
+      setRequests(data.map(normalizeInscription));
+    } catch (err: unknown) {
+      if (err instanceof DOMException && err.name === "AbortError") return;
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Impossible de charger les pré-inscriptions.",
+      );
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    const controller = new AbortController();
+    void loadInscriptions(controller.signal);
+
+    return () => controller.abort();
+  }, [loadInscriptions]);
+
+  const handleStatusChange = async (
+    id: string,
+    newStatus: InscriptionStatus,
+  ) => {
+    const previous = requests;
+    setError(null);
+
+    setRequests((prev) =>
+      prev.map((item) => {
+        if (item.id !== id) return item;
+        if (newStatus === "valide") {
+          setFeedback(
+            `Inscription de ${item.fullName} (${item.programLabel}) marquée comme validée.`,
+          );
+        }
+        return { ...item, status: newStatus };
+      }),
+    );
+
+    try {
+      const res = await fetch(`${INSCRIPTIONS_URL}/${id}/status`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ status: UI_TO_API_STATUS[newStatus] }),
+      });
+
+      if (!res.ok) {
+        const errData = await res.json().catch(() => null);
+        throw new Error(
+          errData?.error || "Impossible de mettre à jour le statut.",
+        );
+      }
+
+      const updated = (await res.json()) as ApiInscription;
+      const normalizedStatus = normalizeStatus(updated.status);
+
+      setRequests((prev) =>
+        prev.map((item) =>
+          item.id === id ? { ...item, status: normalizedStatus } : item,
+        ),
+      );
+    } catch (err: unknown) {
+      setRequests(previous);
+      setFeedback(null);
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Erreur lors de la mise à jour du statut.",
+      );
+    }
+  };
+
+  return (
+    <div className="space-y-6">
+      {/* En-tête */}
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div>
+          <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
+            Pré-inscriptions
+          </h1>
+          <p className="text-xs text-slate-500 sm:text-sm">
+            Traitez les demandes reçues via le formulaire d&apos;inscription et
+            suivez l&apos;avancement des rappels parents.
+          </p>
+        </div>
+
+        <button
+          type="button"
+          onClick={() => void loadInscriptions()}
+          disabled={loading}
+          className="self-start rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-400 disabled:opacity-60 sm:self-auto"
+        >
+          Actualiser
+        </button>
+      </div>
+
+      {/* Erreur réseau / auth */}
+      {error && (
+        <div className="flex items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 sm:text-sm">
+          <span>{error}</span>
+          <button
+            type="button"
+            onClick={() => void loadInscriptions()}
+            className="shrink-0 rounded-lg bg-red-700 px-3 py-1 text-xs font-semibold text-white hover:bg-red-800"
+          >
+            Réessayer
+          </button>
+        </div>
+      )}
+
+      {/* Bandeau de confirmation discret */}
+      {feedback && (
+        <div className="flex items-center justify-between gap-4 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-xs font-semibold text-emerald-900 sm:text-sm">
+          <span>{feedback}</span>
+          <button
+            type="button"
+            onClick={() => setFeedback(null)}
+            className="text-emerald-700 hover:text-emerald-950"
+            aria-label="Fermer la notification"
+          >
+            ✕
+          </button>
+        </div>
+      )}
+
+      {loading ? (
+        <div className="space-y-6">
+          <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {[0, 1, 2, 3].map((i) => (
+              <div
+                key={i}
+                className="h-24 animate-pulse rounded-2xl border border-slate-200 bg-slate-100"
+              />
+            ))}
+          </div>
+          <div className="h-72 animate-pulse rounded-2xl border border-slate-200 bg-slate-100" />
+        </div>
+      ) : (
+        <>
+          {/* Indicateurs */}
+          <StatsCards requests={requests} />
+
+          {/* Tableau filtrable */}
+          <InscriptionsTable
+            requests={requests}
+            onStatusChange={handleStatusChange}
+          />
+        </>
+      )}
+    </div>
+  );
+}

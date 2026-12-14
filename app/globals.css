@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  /* background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif; */
+}
+
+html[lang="ar"] body {
+  font-family: Tahoma, Arial, sans-serif;
+}
+
+html[dir="rtl"] [class*="text-left"] {
+  text-align: right;
+}
+
+html[dir="rtl"] [class*="text-right"] {
+  text-align: left;
+}
+
+html.dark {
+  color-scheme: dark;
+  background: #0b1220;
+}
+
+html.dark body,
+html.dark .bg-slate-50,
+html.dark [class~="bg-slate-50/60"] {
+  background-color: #0b1220 !important;
+}
+
+html.dark .bg-white,
+html.dark [class~="bg-white/95"],
+html.dark [class~="bg-white/90"],
+html.dark [class~="bg-white/80"],
+html.dark [class~="bg-white/85"],
+html.dark [class~="bg-white/60"] {
+  background-color: #111827 !important;
+}
+
+html.dark .bg-slate-100,
+html.dark [class~="bg-slate-50/50"] {
+  background-color: #1f2937 !important;
+}
+
+html.dark .bg-slate-200 {
+  background-color: #334155 !important;
+}
+
+html.dark .text-slate-900,
+html.dark .text-slate-800 {
+  color: #f1f5f9 !important;
+}
+
+html.dark .text-slate-700 {
+  color: #cbd5e1 !important;
+}
+
+html.dark .text-slate-600 {
+  color: #b6c2d1 !important;
+}
+
+html.dark .text-slate-500 {
+  color: #94a3b8 !important;
+}
+
+html.dark [class*="bg-gradient-to-b"] {
+  opacity: 0.18;
+}
+
+html.dark .border-slate-100,
+html.dark .border-slate-200,
+html.dark .border-slate-300,
+html.dark [class~="border-slate-200/80"],
+html.dark [class~="border-slate-200/90"] {
+  border-color: #334155 !important;
+}
+
+html.dark input,
+html.dark textarea,
+html.dark select {
+  color: #f1f5f9;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+  color: #94a3b8;
+}
