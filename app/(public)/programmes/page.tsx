@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { useSitePreferences } from "@/components/SitePreferences";
+import { sortProgramsByPriority } from "@/lib/programOrder";
 
 interface Program {
   _id: string;
@@ -17,8 +18,6 @@ interface Program {
   isActive: boolean;
 }
 
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
-
 export default function ProgrammesPage() {
   const { t, language } = useSitePreferences();
   const [programs, setPrograms] = useState<Program[]>([]);
@@ -27,14 +26,14 @@ export default function ProgrammesPage() {
 
   const loadPrograms = useCallback(async (signal?: AbortSignal) => {
     try {
-      const res = await fetch(`${API_URL}/api/programs`, { signal });
+      const res = await fetch("/api/programs", { signal });
 
       if (!res.ok) {
         throw new Error(`HTTP ${res.status}`);
       }
 
       const data = (await res.json()) as Program[];
-      setPrograms(data);
+      setPrograms(sortProgramsByPriority(data));
     } catch (err: unknown) {
       if (err instanceof DOMException && err.name === "AbortError") {
         return;
@@ -62,7 +61,9 @@ export default function ProgrammesPage() {
           {t("Nos Programmes Éducatifs")}
         </h1>
         <p className="mt-4 text-base leading-relaxed text-slate-600">
-          {t("Des parcours structurés et adaptés à chaque âge pour accompagner la réussite scolaire et l'épanouissement de chaque élève.")}
+          {t(
+            "Des parcours structurés et adaptés à chaque âge pour accompagner la réussite scolaire et l'épanouissement de chaque élève.",
+          )}
         </p>
       </header>
 
@@ -107,7 +108,10 @@ export default function ProgrammesPage() {
                     {t(program.category)}
                   </span>
                   <span className="text-sm font-bold text-emerald-700">
-                    {program.monthlyFee.toLocaleString(language === "ar" ? "ar-DZ" : "fr-DZ")} DA / {t("mois")}
+                    {program.monthlyFee.toLocaleString(
+                      language === "ar" ? "ar-DZ" : "fr-DZ",
+                    )}{" "}
+                    DA / {t("mois")}
                   </span>
                 </div>
 
@@ -163,7 +167,9 @@ export default function ProgrammesPage() {
           {t("Besoin de conseils pour choisir un programme ?")}
         </h2>
         <p className="mx-auto mt-2 max-w-xl text-sm text-slate-600">
-          {t("Notre équipe pédagogique vous oriente vers le groupe et le créneau les plus adaptés au niveau de votre enfant.")}
+          {t(
+            "Notre équipe pédagogique vous oriente vers le groupe et le créneau les plus adaptés au niveau de votre enfant.",
+          )}
         </p>
         <div className="mt-6 flex flex-wrap justify-center gap-3">
           <Link

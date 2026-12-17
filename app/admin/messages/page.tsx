@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { useSitePreferences } from "@/components/SitePreferences";
 
 interface ContactMessage {
   _id: string;
@@ -15,10 +16,10 @@ interface ContactMessage {
 const API_URL = "/api";
 const MESSAGES_URL = `${API_URL}/messages`;
 
-function formatDate(value: string) {
+function formatDate(value: string, isArabic: boolean) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString("fr-DZ", {
+  return date.toLocaleString(isArabic ? "ar-DZ" : "fr-DZ", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
@@ -28,6 +29,7 @@ function formatDate(value: string) {
 }
 
 const MessagesAdminPage = () => {
+  const { t, isArabic } = useSitePreferences();
   const [messages, setMessages] = useState<ContactMessage[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -210,16 +212,16 @@ const MessagesAdminPage = () => {
         <div>
           <div className="flex items-center gap-2.5">
             <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
-              Messages de contact
+              {t("Messages de contact")}
             </h1>
             {unreadCount > 0 && (
               <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-xs font-bold text-emerald-800">
-                {unreadCount} non lu{unreadCount > 1 ? "s" : ""}
+                {unreadCount} {t(unreadCount > 1 ? "non lus" : "non lu")}
               </span>
             )}
           </div>
           <p className="mt-0.5 text-xs text-slate-500 sm:text-sm">
-            Questions reçues depuis le formulaire de contact du site.
+            {t("Questions reçues depuis le formulaire de contact du site.")}
           </p>
         </div>
 
@@ -230,7 +232,7 @@ const MessagesAdminPage = () => {
             disabled={loading}
             className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-400 disabled:opacity-60"
           >
-            Actualiser
+            {t("Actualiser")}
           </button>
 
           {unreadCount > 0 && (
@@ -240,7 +242,7 @@ const MessagesAdminPage = () => {
               onClick={() => void markAllAsRead()}
               className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 shadow-2xs transition hover:border-emerald-600 hover:text-emerald-700 disabled:opacity-60"
             >
-              Tout marquer comme lu
+              {t("Tout marquer comme lu")}
             </button>
           )}
         </div>
@@ -248,13 +250,13 @@ const MessagesAdminPage = () => {
 
       {error && (
         <div className="flex items-center justify-between gap-4 rounded-2xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 sm:text-sm">
-          <span>{error}</span>
+          <span>{t(error)}</span>
           <button
             type="button"
             onClick={() => void loadMessages()}
             className="shrink-0 rounded-lg bg-red-700 px-3 py-1 text-xs font-semibold text-white hover:bg-red-800"
           >
-            Réessayer
+            {t("Réessayer")}
           </button>
         </div>
       )}
@@ -262,7 +264,7 @@ const MessagesAdminPage = () => {
       <div className="flex flex-col gap-3 rounded-2xl border border-slate-200/90 bg-white p-4 shadow-2xs sm:flex-row sm:items-center sm:justify-between">
         <input
           type="text"
-          placeholder="Rechercher un expéditeur, numéro ou mot-clé..."
+          placeholder={t("Rechercher un expéditeur, numéro ou mot-clé...")}
           value={search}
           onChange={(e) => setSearch(e.target.value)}
           className="w-full max-w-md rounded-xl border border-slate-300 bg-slate-50/60 px-4 py-2 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-sm"
@@ -278,7 +280,7 @@ const MessagesAdminPage = () => {
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
-            Tous ({messages.length})
+            {t("Tous")} ({messages.length})
           </button>
           <button
             type="button"
@@ -289,7 +291,7 @@ const MessagesAdminPage = () => {
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
-            Non lus ({unreadCount})
+            {t("Non lus")} ({unreadCount})
           </button>
           <button
             type="button"
@@ -300,7 +302,7 @@ const MessagesAdminPage = () => {
                 : "text-slate-600 hover:text-slate-900"
             }`}
           >
-            Lus ({messages.length - unreadCount})
+            {t("Lus")} ({messages.length - unreadCount})
           </button>
         </div>
       </div>
@@ -322,12 +324,12 @@ const MessagesAdminPage = () => {
           <div className="space-y-2.5 lg:col-span-5">
             {filteredMessages.length === 0 ? (
               <div className="rounded-2xl border border-slate-200/90 bg-white p-8 text-center text-xs text-slate-500">
-                Aucun message dans cette catégorie.
+                {t("Aucun message dans cette catégorie.")}
               </div>
             ) : (
               filteredMessages.map((msg) => {
                 const isSelected = selectedMessage?._id === msg._id;
-                const formatted = formatDate(msg.createdAt);
+                const formatted = formatDate(msg.createdAt, isArabic);
                 return (
                   <button
                     key={msg._id}
@@ -345,7 +347,7 @@ const MessagesAdminPage = () => {
                       <div className="flex items-center gap-2">
                         {!msg.isRead && (
                           <span
-                            aria-label="Non lu"
+                            aria-label={t("Non lu")}
                             className="h-2 w-2 shrink-0 rounded-full bg-emerald-600"
                           />
                         )}
@@ -394,16 +396,17 @@ const MessagesAdminPage = () => {
                               : "border-emerald-200 bg-emerald-50 text-emerald-800"
                           }`}
                         >
-                          {selectedMessage.isRead ? "Lu" : "Non lu"}
+                          {t(selectedMessage.isRead ? "Lu" : "Non lu")}
                         </span>
                       </div>
                       {selectedMessage.subject && (
                         <p className="mt-1 text-xs font-semibold text-slate-600">
-                          Sujet : {selectedMessage.subject}
+                          {t("Sujet :")} {selectedMessage.subject}
                         </p>
                       )}
                       <p className="mt-1 text-xs text-slate-400">
-                        Reçu le {formatDate(selectedMessage.createdAt)}
+                        {t("Reçu le")}{" "}
+                        {formatDate(selectedMessage.createdAt, isArabic)}
                       </p>
                     </div>
 
@@ -411,7 +414,9 @@ const MessagesAdminPage = () => {
                       href={`tel:${selectedMessage.phone.replace(/\s+/g, "")}`}
                       className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700"
                     >
-                      <span>Appeler : {selectedMessage.phone}</span>
+                      <span>
+                        {t("Appeler :")} {selectedMessage.phone}
+                      </span>
                     </a>
                   </div>
 
@@ -430,8 +435,8 @@ const MessagesAdminPage = () => {
                     className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-emerald-600 hover:text-emerald-700 disabled:opacity-60"
                   >
                     {selectedMessage.isRead
-                      ? "Marquer comme non lu"
-                      : "Marquer comme lu"}
+                      ? t("Marquer comme non lu")
+                      : t("Marquer comme lu")}
                   </button>
 
                   <button
@@ -442,13 +447,13 @@ const MessagesAdminPage = () => {
                     }
                     className="rounded-xl border border-red-200 bg-red-50 px-4 py-2 text-xs font-semibold text-red-700 transition hover:bg-red-100 disabled:opacity-60"
                   >
-                    Supprimer le message
+                    {t("Supprimer le message")}
                   </button>
                 </div>
               </div>
             ) : (
               <div className="flex h-64 items-center justify-center rounded-2xl border border-dashed border-slate-300 bg-white p-6 text-xs text-slate-500">
-                Sélectionnez un message à gauche pour le consulter.
+                {t("Sélectionnez un message à gauche pour le consulter.")}
               </div>
             )}
           </div>

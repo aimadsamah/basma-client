@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState, FormEvent } from "react";
+import { useSitePreferences } from "@/components/SitePreferences";
 
 type PaymentStatus = "paye" | "en_attente";
 type ApiPaymentStatus = "paid" | "pending";
@@ -88,6 +89,7 @@ function normalizeStudent(item: ApiStudent): StudentRecord {
 }
 
 const ElevesAdminPage = () => {
+  const { t, isArabic } = useSitePreferences();
   const [students, setStudents] = useState<StudentRecord[]>([]);
   const [programs, setPrograms] = useState<ProgramItem[]>([]);
   const [loading, setLoading] = useState(true);
@@ -390,18 +392,19 @@ const ElevesAdminPage = () => {
       <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
-            Élèves inscrits &amp; paiements mensuels
+            {t("Élèves inscrits & paiements mensuels")}
           </h1>
           <p className="text-xs text-slate-500 sm:text-sm">
-            Ajoutez un élève sur place, suivez les groupes et mettez à jour les
-            mensualités.
+            {t(
+              "Ajoutez un élève sur place, suivez les groupes et mettez à jour les mensualités.",
+            )}
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <input
             type="month"
-            aria-label="Mois de suivi des paiements"
+            aria-label={t("Mois de suivi des paiements")}
             value={selectedMonth}
             onChange={(e) => setSelectedMonth(e.target.value)}
             className="rounded-xl border border-slate-300 bg-white px-3 py-2.5 text-xs font-semibold text-slate-700 shadow-2xs focus:border-emerald-600 focus:outline-none sm:text-sm"
@@ -413,7 +416,9 @@ const ElevesAdminPage = () => {
             className="inline-flex items-center justify-center gap-2 rounded-xl bg-emerald-600 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition hover:bg-emerald-700 sm:text-sm"
           >
             <span>
-              {showAddForm ? "Fermer le formulaire" : "+ Ajouter un élève"}
+              {showAddForm
+                ? t("Fermer le formulaire")
+                : t("+ Ajouter un élève")}
             </span>
           </button>
         </div>
@@ -421,7 +426,7 @@ const ElevesAdminPage = () => {
 
       {error && (
         <div className="flex items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 sm:text-sm">
-          <span>{error}</span>
+          <span>{t(error)}</span>
           <button
             type="button"
             onClick={() => {
@@ -430,7 +435,7 @@ const ElevesAdminPage = () => {
             }}
             className="shrink-0 rounded-lg bg-red-700 px-3 py-1 text-xs font-semibold text-white hover:bg-red-800"
           >
-            Réessayer
+            {t("Réessayer")}
           </button>
         </div>
       )}
@@ -443,10 +448,10 @@ const ElevesAdminPage = () => {
         >
           <div className="mb-4 flex items-center justify-between border-b border-slate-100 pb-3">
             <h2 className="text-sm font-bold text-slate-900 sm:text-base">
-              Nouvel élève (inscription sur place)
+              {t("Nouvel élève (inscription sur place)")}
             </h2>
             <span className="rounded-full bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-700">
-              Ajout manuel
+              {t("Ajout manuel")}
             </span>
           </div>
 
@@ -456,13 +461,13 @@ const ElevesAdminPage = () => {
                 htmlFor="stu-name"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Nom et prénom *
+                {t("Nom et prénom *")}
               </label>
               <input
                 id="stu-name"
                 type="text"
                 required
-                placeholder="Ex : Salim Haddad"
+                placeholder={t("Ex : Salim Haddad")}
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
                 className="mt-1 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
@@ -474,7 +479,7 @@ const ElevesAdminPage = () => {
                 htmlFor="stu-gender"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Sexe *
+                {t("Sexe *")}
               </label>
               <select
                 id="stu-gender"
@@ -484,8 +489,8 @@ const ElevesAdminPage = () => {
                 }
                 className="mt-1 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
               >
-                <option value="garcon">Garçon</option>
-                <option value="fille">Fille</option>
+                <option value="garcon">{t("Garçon")}</option>
+                <option value="fille">{t("Fille")}</option>
               </select>
             </div>
 
@@ -494,7 +499,7 @@ const ElevesAdminPage = () => {
                 htmlFor="stu-age"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Âge (ans) *
+                {t("Âge (ans) *")}
               </label>
               <input
                 id="stu-age"
@@ -502,7 +507,7 @@ const ElevesAdminPage = () => {
                 min={4}
                 max={25}
                 required
-                placeholder="Ex : 9"
+                placeholder={t("Ex : 9")}
                 value={age}
                 onChange={(e) => setAge(e.target.value)}
                 className="mt-1 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
@@ -514,7 +519,7 @@ const ElevesAdminPage = () => {
                 htmlFor="stu-phone"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Téléphone parent *
+                {t("Téléphone parent *")}
               </label>
               <input
                 id="stu-phone"
@@ -532,7 +537,7 @@ const ElevesAdminPage = () => {
                 htmlFor="stu-program"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Programme *
+                {t("Programme *")}
               </label>
               <select
                 id="stu-program"
@@ -543,9 +548,9 @@ const ElevesAdminPage = () => {
                 className="mt-1 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none disabled:opacity-60"
               >
                 {loadingPrograms ? (
-                  <option value="">Chargement...</option>
+                  <option value="">{t("Chargement...")}</option>
                 ) : programs.length === 0 ? (
-                  <option value="">Aucun programme</option>
+                  <option value="">{t("Aucun programme")}</option>
                 ) : (
                   programs.map((prog) => (
                     <option key={prog._id} value={prog.slug}>
@@ -561,12 +566,12 @@ const ElevesAdminPage = () => {
                 htmlFor="stu-schedule"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Groupe / Créneau
+                {t("Groupe / Créneau")}
               </label>
               <input
                 id="stu-schedule"
                 type="text"
-                placeholder="Ex : Sam & Mar • 15h00"
+                placeholder={t("Ex : Sam & Mar • 15h00")}
                 value={schedule}
                 onChange={(e) => setSchedule(e.target.value)}
                 className="mt-1 block w-full rounded-xl border border-slate-300 bg-slate-50/50 px-3.5 py-2.5 text-sm text-slate-900 focus:border-emerald-600 focus:bg-white focus:outline-none"
@@ -578,7 +583,7 @@ const ElevesAdminPage = () => {
                 htmlFor="stu-fee"
                 className="block text-xs font-semibold text-slate-700"
               >
-                Mensualité (DA)
+                {t("Mensualité (DA)")}
               </label>
               <input
                 id="stu-fee"
@@ -602,7 +607,7 @@ const ElevesAdminPage = () => {
                 }
                 className="h-4 w-4 rounded border-slate-300 text-emerald-600 focus:ring-emerald-500"
               />
-              <span>Mensualité du mois déjà réglée</span>
+              <span>{t("Mensualité du mois déjà réglée")}</span>
             </label>
 
             <div className="flex justify-end gap-2.5">
@@ -611,7 +616,7 @@ const ElevesAdminPage = () => {
                 onClick={() => setShowAddForm(false)}
                 className="rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
               >
-                Annuler
+                {t("Annuler")}
               </button>
               <button
                 type="submit"
@@ -620,7 +625,9 @@ const ElevesAdminPage = () => {
                 }
                 className="rounded-xl bg-emerald-600 px-5 py-2 text-xs font-semibold text-white shadow-sm hover:bg-emerald-700 disabled:opacity-60"
               >
-                {submitting ? "Enregistrement..." : "Enregistrer l'élève"}
+                {submitting
+                  ? t("Enregistrement...")
+                  : t("Enregistrer l'élève")}
               </button>
             </div>
           </div>
@@ -631,37 +638,39 @@ const ElevesAdminPage = () => {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
           <p className="text-xs font-semibold text-slate-500">
-            Élèves inscrits ({selectedMonth})
+            {t("Élèves inscrits")} ({selectedMonth})
           </p>
           <p className="mt-2 text-2xl font-extrabold text-slate-900">
-            {students.length} élèves
+            {students.length} {t("élèves")}
           </p>
           <p className="mt-1 text-xs font-medium text-emerald-700">
-            {paidCount} à jour de paiement
+            {paidCount} {t("à jour de paiement")}
           </p>
         </div>
 
         <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
           <p className="text-xs font-semibold text-slate-500">
-            Montant encaissé
+            {t("Montant encaissé")}
           </p>
           <p className="mt-2 text-2xl font-extrabold text-emerald-700">
-            {totalPaidAmount.toLocaleString("fr-FR")} DA
+            {totalPaidAmount.toLocaleString(isArabic ? "ar-DZ" : "fr-FR")}{" "}
+            {t("DA")}
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            Paiements marqués comme payés
+            {t("Paiements marqués comme payés")}
           </p>
         </div>
 
         <div className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs">
           <p className="text-xs font-semibold text-slate-500">
-            Reste à encaisser
+            {t("Reste à encaisser")}
           </p>
           <p className="mt-2 text-2xl font-extrabold text-amber-700">
-            {totalPendingAmount.toLocaleString("fr-FR")} DA
+            {totalPendingAmount.toLocaleString(isArabic ? "ar-DZ" : "fr-FR")}{" "}
+            {t("DA")}
           </p>
           <p className="mt-1 text-xs text-slate-500">
-            {students.length - paidCount} élève(s) en attente
+            {students.length - paidCount} {t("élève(s) en attente")}
           </p>
         </div>
       </div>
@@ -671,7 +680,7 @@ const ElevesAdminPage = () => {
         <div className="flex flex-col gap-3 border-b border-slate-200 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
           <input
             type="text"
-            placeholder="Rechercher un élève ou un téléphone..."
+            placeholder={t("Rechercher un élève ou un téléphone...")}
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className="w-full max-w-md rounded-xl border border-slate-300 bg-slate-50/60 px-4 py-2.5 text-xs text-slate-900 placeholder:text-slate-400 focus:border-emerald-600 focus:bg-white focus:outline-none sm:text-sm"
@@ -683,7 +692,7 @@ const ElevesAdminPage = () => {
               onChange={(e) => setProgramFilter(e.target.value)}
               className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-emerald-600 focus:outline-none"
             >
-              <option value="all">Tous les programmes</option>
+              <option value="all">{t("Tous les programmes")}</option>
               {programs.map((prog) => (
                 <option key={prog._id} value={prog.slug}>
                   {prog.title}
@@ -696,9 +705,9 @@ const ElevesAdminPage = () => {
               onChange={(e) => setPaymentFilter(e.target.value)}
               className="rounded-xl border border-slate-300 bg-white px-3 py-2 text-xs font-medium text-slate-700 focus:border-emerald-600 focus:outline-none"
             >
-              <option value="all">Tous les paiements</option>
-              <option value="paye">Payé</option>
-              <option value="en_attente">En attente</option>
+              <option value="all">{t("Tous les paiements")}</option>
+              <option value="paye">{t("Payé")}</option>
+              <option value="en_attente">{t("En attente")}</option>
             </select>
           </div>
         </div>
@@ -707,12 +716,12 @@ const ElevesAdminPage = () => {
           <table className="w-full border-collapse text-left">
             <thead>
               <tr className="border-b border-slate-200 bg-slate-50/80 text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                <th className="px-5 py-3.5">Élève</th>
-                <th className="px-5 py-3.5">Programme &amp; créneau</th>
-                <th className="px-5 py-3.5">Téléphone</th>
-                <th className="px-5 py-3.5">Mensualité</th>
-                <th className="px-5 py-3.5">Statut</th>
-                <th className="px-5 py-3.5 text-right">Paiement</th>
+                <th className="px-5 py-3.5">{t("Élève")}</th>
+                <th className="px-5 py-3.5">{t("Programme & créneau")}</th>
+                <th className="px-5 py-3.5">{t("Téléphone")}</th>
+                <th className="px-5 py-3.5">{t("Mensualité")}</th>
+                <th className="px-5 py-3.5">{t("Statut")}</th>
+                <th className="px-5 py-3.5">{t("Paiement")}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-slate-100 text-xs sm:text-sm">
@@ -722,7 +731,7 @@ const ElevesAdminPage = () => {
                     colSpan={6}
                     className="px-5 py-10 text-center text-xs text-slate-500"
                   >
-                    Chargement des élèves...
+                    {t("Chargement des élèves...")}
                   </td>
                 </tr>
               ) : filteredStudents.length === 0 ? (
@@ -731,7 +740,7 @@ const ElevesAdminPage = () => {
                     colSpan={6}
                     className="px-5 py-10 text-center text-xs text-slate-500"
                   >
-                    Aucun élève trouvé avec ces filtres.
+                    {t("Aucun élève trouvé avec ces filtres.")}
                   </td>
                 </tr>
               ) : (
@@ -745,13 +754,13 @@ const ElevesAdminPage = () => {
                         {student.fullName}
                       </p>
                       <p className="text-[11px] text-slate-500">
-                        {student.age} ans •{" "}
-                        {student.gender === "garcon" ? "Garçon" : "Fille"}
+                        {student.age} {t("ans")} •{" "}
+                        {t(student.gender === "garcon" ? "Garçon" : "Fille")}
                       </p>
                     </td>
                     <td className="px-5 py-4">
                       <span className="inline-flex rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-800">
-                        {student.programLabel}
+                        {t(student.programLabel)}
                       </span>
                       <p className="mt-1 text-[11px] text-slate-500">
                         {student.schedule}
@@ -766,16 +775,19 @@ const ElevesAdminPage = () => {
                       </a>
                     </td>
                     <td className="px-5 py-4 font-bold text-slate-900">
-                      {student.monthlyFee.toLocaleString("fr-FR")} DA
+                      {student.monthlyFee.toLocaleString(
+                        isArabic ? "ar-DZ" : "fr-FR",
+                      )}{" "}
+                      {t("DA")}
                     </td>
                     <td className="px-5 py-4">
                       {student.paymentStatus === "paye" ? (
                         <span className="inline-flex rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-semibold text-emerald-800">
-                          Payé
+                          {t("Payé")}
                         </span>
                       ) : (
                         <span className="inline-flex rounded-full border border-amber-200 bg-amber-50 px-2.5 py-0.5 text-[11px] font-semibold text-amber-800">
-                          En attente
+                          {t("En attente")}
                         </span>
                       )}
                     </td>
@@ -792,8 +804,8 @@ const ElevesAdminPage = () => {
                           }`}
                         >
                           {student.paymentStatus === "paye"
-                            ? "Marquer en attente"
-                            : "Marquer payé"}
+                            ? t("Marquer en attente")
+                            : t("Marquer payé")}
                         </button>
                         <button
                           type="button"
@@ -801,7 +813,7 @@ const ElevesAdminPage = () => {
                           onClick={() => void handleDeleteStudent(student.id)}
                           className="rounded-lg border border-rose-200 bg-rose-50 px-2.5 py-1.5 text-xs font-semibold text-rose-700 transition hover:bg-rose-100 disabled:opacity-60"
                         >
-                          Supprimer
+                          {t("Supprimer")}
                         </button>
                       </div>
                     </td>

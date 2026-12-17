@@ -4,6 +4,7 @@ import { useCallback, useEffect, useState } from "react";
 import Link from "next/link";
 import StatsCards from "@/components/admin/StatsCards";
 import InscriptionsTable from "@/components/admin/InscriptionsTable";
+import { useSitePreferences } from "@/components/SitePreferences";
 import { InscriptionRequest, InscriptionStatus } from "@/types/admin";
 
 type ApiInscriptionStatus = "pending" | "contacted" | "approved" | "cancelled";
@@ -53,17 +54,20 @@ function normalizeStatus(status: string): InscriptionStatus {
   return API_TO_UI_STATUS[status] ?? "en_attente";
 }
 
-function formatDate(value: string) {
+function formatDate(value: string, isArabic: boolean) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("fr-DZ", {
+  return date.toLocaleDateString(isArabic ? "ar-DZ" : "fr-DZ", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
   });
 }
 
-function normalizeInscription(item: ApiInscription): InscriptionRequest {
+function normalizeInscription(
+  item: ApiInscription,
+  isArabic: boolean,
+): InscriptionRequest {
   const normalizedGender =
     item.gender === "male"
       ? "garcon"
@@ -80,11 +84,12 @@ function normalizeInscription(item: ApiInscription): InscriptionRequest {
     program: item.programId?.slug || item.program,
     programLabel: item.programLabel || item.programId?.title || item.program,
     status: normalizeStatus(item.status),
-    createdAt: formatDate(item.createdAt),
+    createdAt: formatDate(item.createdAt, isArabic),
   };
 }
 
 export default function AdminDashboardPage() {
+  const { t, isArabic } = useSitePreferences();
   const [requests, setRequests] = useState<InscriptionRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -106,7 +111,7 @@ export default function AdminDashboardPage() {
       }
 
       const data = (await res.json()) as ApiInscription[];
-      setRequests(data.map(normalizeInscription));
+      setRequests(data.map((item) => normalizeInscription(item, isArabic)));
     } catch (err: unknown) {
       if (err instanceof DOMException && err.name === "AbortError") return;
       setError(
@@ -117,7 +122,7 @@ export default function AdminDashboardPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [isArabic]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -198,10 +203,10 @@ export default function AdminDashboardPage() {
       <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
         <div>
           <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
-            Tableau de bord
+            {t("Tableau de bord")}
           </h1>
           <p className="text-xs text-slate-500 sm:text-sm">
-            Suivi des pré-inscriptions et des élèves de l'école Basma.
+            {t("Suivi des pré-inscriptions et des élèves de l'école Basma.")}
           </p>
         </div>
 
@@ -212,26 +217,26 @@ export default function AdminDashboardPage() {
             disabled={loading}
             className="rounded-xl border border-slate-300 bg-white px-3.5 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-400 disabled:opacity-60"
           >
-            Actualiser
+            {t("Actualiser")}
           </button>
           <Link
             href="/admin/inscriptions"
             className="rounded-xl bg-emerald-600 px-3.5 py-2 text-xs font-semibold text-white transition hover:bg-emerald-700"
           >
-            Voir tout
+            {t("Voir tout")}
           </Link>
         </div>
       </div>
 
       {error && (
         <div className="flex items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 sm:text-sm">
-          <span>{error}</span>
+          <span>{t(error)}</span>
           <button
             type="button"
             onClick={() => void loadRequests()}
             className="shrink-0 rounded-lg bg-red-700 px-3 py-1 text-xs font-semibold text-white hover:bg-red-800"
           >
-            Réessayer
+            {t("Réessayer")}
           </button>
         </div>
       )}
@@ -243,7 +248,7 @@ export default function AdminDashboardPage() {
             type="button"
             onClick={() => setFeedback(null)}
             className="text-emerald-700 hover:text-emerald-950"
-            aria-label="Fermer la notification"
+            aria-label={t("Fermer la notification")}
           >
             ✕
           </button>
@@ -271,13 +276,13 @@ export default function AdminDashboardPage() {
           <div className="space-y-3">
             <div className="flex items-center justify-between">
               <h2 className="text-base font-bold text-slate-900">
-                Dernières demandes d'inscription
+                {t("Dernières demandes d'inscription")}
               </h2>
               <Link
                 href="/admin/inscriptions"
                 className="text-xs font-semibold text-emerald-700 hover:underline"
               >
-                Gérer toutes les inscriptions →
+                {t("Gérer toutes les inscriptions →")}
               </Link>
             </div>
             <InscriptionsTable

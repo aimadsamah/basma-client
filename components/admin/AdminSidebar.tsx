@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { useSitePreferences } from "@/components/SitePreferences";
 
 const API_URL = "/api";
 
@@ -13,6 +14,8 @@ interface ApiInscriptionSummary {
 const AdminSidebar = () => {
   const pathname = usePathname();
   const router = useRouter();
+  const { isArabic, setLanguage, theme, toggleTheme, t } =
+    useSitePreferences();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
   const [pendingCount, setPendingCount] = useState<number | null>(null);
@@ -42,7 +45,7 @@ const AdminSidebar = () => {
 
   const navItems = [
     {
-      name: "Tableau de bord",
+      name: t("Tableau de bord"),
       href: "/admin",
       icon: (
         <svg
@@ -61,7 +64,7 @@ const AdminSidebar = () => {
       ),
     },
     {
-      name: "Pré-inscriptions",
+      name: t("Pré-inscriptions"),
       href: "/admin/inscriptions",
       badge:
         pendingCount !== null && pendingCount > 0
@@ -84,7 +87,7 @@ const AdminSidebar = () => {
       ),
     },
     {
-      name: "Élèves inscrits",
+      name: t("Élèves inscrits"),
       href: "/admin/eleves",
       icon: (
         <svg
@@ -103,7 +106,7 @@ const AdminSidebar = () => {
       ),
     },
     {
-      name: "Messages",
+      name: t("Messages"),
       href: "/admin/messages",
       icon: (
         <svg
@@ -135,13 +138,14 @@ const AdminSidebar = () => {
       router.push("/admin/login");
       router.refresh();
     } catch {
-      window.location.href = "/admin/login";
+      router.push("/admin/login");
+      router.refresh();
     } finally {
       setIsLoggingOut(false);
     }
   };
 
-  const SidebarContent = () => (
+  const sidebarContent = (
     <div className="flex h-full flex-col justify-between bg-slate-900 text-slate-300">
       <div>
         {/* Logo Admin */}
@@ -152,10 +156,10 @@ const AdminSidebar = () => {
             </div>
             <div>
               <p className="text-base font-extrabold tracking-tight text-white">
-                Basma<span className="text-emerald-400">.</span>
+                {t("Basma")}<span className="text-emerald-400">.</span>
               </p>
               <p className="text-[10px] font-medium uppercase tracking-wider text-slate-400">
-                Administration
+                {t("Administration")}
               </p>
             </div>
           </Link>
@@ -164,7 +168,7 @@ const AdminSidebar = () => {
             type="button"
             onClick={() => setMobileOpen(false)}
             className="rounded-lg p-1.5 text-slate-400 hover:bg-slate-800 hover:text-white lg:hidden"
-            aria-label="Fermer le menu"
+            aria-label={t("Fermer le menu")}
           >
             ✕
           </button>
@@ -210,12 +214,32 @@ const AdminSidebar = () => {
 
       {/* Pied de Sidebar : Retour site public + Déconnexion */}
       <div className="space-y-2 border-t border-slate-800 p-4">
+        <div className="flex gap-2">
+          <button
+            type="button"
+            onClick={() => setLanguage(isArabic ? "fr" : "ar")}
+            aria-label={t("Changer de langue")}
+            className="flex-1 rounded-xl border border-slate-700 bg-slate-800/60 px-3 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-500 hover:text-white"
+          >
+            {isArabic ? "FR" : "عربي"}
+          </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={t(
+              theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre",
+            )}
+            className="rounded-xl border border-slate-700 bg-slate-800/60 px-3 py-2.5 text-sm text-slate-200 transition hover:border-emerald-500 hover:text-white"
+          >
+            {theme === "dark" ? "☀" : "☾"}
+          </button>
+        </div>
         <Link
           href="/"
           onClick={() => setMobileOpen(false)}
           className="flex items-center justify-center gap-2 rounded-xl border border-slate-700 bg-slate-800/60 px-4 py-2.5 text-xs font-semibold text-slate-200 transition hover:border-emerald-500 hover:text-white"
         >
-          <span>← Voir le site public</span>
+          <span>← {t("Voir le site public")}</span>
         </Link>
 
         <button
@@ -237,7 +261,9 @@ const AdminSidebar = () => {
               d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"
             />
           </svg>
-          <span>{isLoggingOut ? "Déconnexion..." : "Se déconnecter"}</span>
+          <span>
+            {isLoggingOut ? t("Déconnexion...") : t("Se déconnecter")}
+          </span>
         </button>
       </div>
     </div>
@@ -252,16 +278,36 @@ const AdminSidebar = () => {
             B
           </div>
           <span className="text-base font-bold text-slate-900">
-            Basma Admin
+            {t("Administration Basma")}
           </span>
         </div>
-        <button
-          type="button"
-          onClick={() => setMobileOpen(true)}
-          className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700"
-        >
-          Menu ☰
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => setLanguage(isArabic ? "fr" : "ar")}
+            aria-label={t("Changer de langue")}
+            className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700"
+          >
+            {isArabic ? "FR" : "عربي"}
+          </button>
+          <button
+            type="button"
+            onClick={toggleTheme}
+            aria-label={t(
+              theme === "dark" ? "Activer le mode clair" : "Activer le mode sombre",
+            )}
+            className="rounded-xl border border-slate-200 bg-slate-50 px-2.5 py-2 text-sm text-slate-700 hover:bg-emerald-50 hover:text-emerald-700"
+          >
+            {theme === "dark" ? "☀" : "☾"}
+          </button>
+          <button
+            type="button"
+            onClick={() => setMobileOpen(true)}
+            className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-emerald-50 hover:text-emerald-700"
+          >
+            {t("Menu ☰")}
+          </button>
+        </div>
       </div>
 
       {/* Drawer Mobile */}
@@ -272,14 +318,18 @@ const AdminSidebar = () => {
             onClick={() => setMobileOpen(false)}
           />
           <div className="relative z-10 w-64 max-w-xs">
-            <SidebarContent />
+            {sidebarContent}
           </div>
         </div>
       )}
 
       {/* Sidebar fixe Desktop */}
-      <aside className="hidden lg:fixed lg:inset-y-0 lg:left-0 lg:z-40 lg:block lg:w-64">
-        <SidebarContent />
+      <aside
+        className={`hidden lg:fixed lg:inset-y-0 lg:z-40 lg:block lg:w-64 ${
+          isArabic ? "lg:right-0" : "lg:left-0"
+        }`}
+      >
+        {sidebarContent}
       </aside>
     </>
   );

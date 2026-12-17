@@ -59,7 +59,7 @@ const Navbar = () => {
                 {t("Basma")}<span className="text-emerald-600">.</span>
               </span>
               <span className="text-[11px] font-medium tracking-wider text-slate-500 uppercase">
-                {t("Savoir • Éveil • Coran")}
+                {t("Coran • Préscolaire • Soutien scolaire")}
               </span>
             </div>
           </Link>
@@ -84,7 +84,11 @@ const Navbar = () => {
             <button
               type="button"
               onClick={() => setLanguage(isArabic ? "fr" : "ar")}
-              aria-label={isArabic ? "تغيير اللغة إلى الفرنسية" : "Switch language to Arabic"}
+              aria-label={
+                isArabic
+                  ? t("Changer la langue en français")
+                  : t("Changer la langue en arabe")
+              }
               className="rounded-xl border border-slate-200 bg-white/80 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"
             >
               {isArabic ? "FR" : "عربي"}

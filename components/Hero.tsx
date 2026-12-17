@@ -5,6 +5,25 @@ import IslamicPatternBg from "./IslamicPatternBg";
 
 const Hero = () => {
   const { t } = useSitePreferences();
+  const focusAreas = [
+    {
+      title: "Apprentissage du Coran",
+      description:
+        "Mémorisation, récitation et valeurs spirituelles à un rythme adapté.",
+      featured: true,
+    },
+    {
+      title: "Préscolaire • dès 4 ans",
+      description:
+        "Éveil, douceur et premières bases dans un cadre adapté aux tout-petits.",
+    },
+    {
+      title: "Cours de soutien",
+      description:
+        "Remise à niveau, devoirs et préparation aux examens en petits groupes.",
+    },
+  ];
+
   return (
     <section className="relative overflow-hidden bg-slate-50 pt-24 pb-12 sm:pt-32 sm:pb-20 lg:pt-36 lg:pb-28">
       {/* Motifs géométriques islamiques en arrière-plan */}
@@ -35,7 +54,9 @@ const Hero = () => {
             <div className="inline-flex max-w-full flex-wrap items-center justify-center gap-1.5 rounded-xl border border-emerald-200 bg-emerald-50/90 px-3 py-1 text-[11px] font-medium text-emerald-800 backdrop-blur-xs sm:gap-2 sm:rounded-full sm:px-3.5 sm:py-1.5 sm:text-sm">
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-emerald-600 sm:h-2 sm:w-2" />
               <span>
-                {t("École privée • Soutien scolaire, éveil dès 4 ans & Coran")}
+                {t(
+                  "École privée • Apprentissage du Coran, préscolaire & soutien scolaire",
+                )}
               </span>
             </div>
 
@@ -47,7 +68,9 @@ const Hero = () => {
 
             {/* Description */}
             <p className="mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-slate-600 sm:mt-6 sm:text-lg lg:mx-0">
-              {t("Un espace éducatif bienveillant et structuré dédié aux cours de soutien, à l'éveil des plus jeunes dès l'âge de 4 ans et à l'apprentissage du Coran, avec un suivi attentif de chaque enfant.")}
+              {t(
+                "Un cadre éducatif bienveillant où l'apprentissage du Coran est au cœur du projet, suivi du préscolaire dès 4 ans et du soutien scolaire.",
+              )}
             </p>
 
             {/* Boutons d'action */}
@@ -68,30 +91,28 @@ const Hero = () => {
 
             {/* 3 axes forts */}
             <div className="mt-8 grid grid-cols-1 gap-2.5 border-t border-slate-200/80 pt-6 text-left sm:mt-10 sm:grid-cols-3 sm:gap-4 sm:pt-8">
-              <div className="rounded-xl bg-white/95 p-3.5 shadow-sm ring-1 ring-slate-200/80 backdrop-blur-xs sm:p-4">
-                <p className="text-xs font-bold text-slate-900 sm:text-sm">
-                  {t("Cours de soutien")}
-                </p>
-                <p className="mt-1 text-[11px] leading-normal text-slate-500 sm:text-xs sm:leading-relaxed">
-                  {t("Remise à niveau, devoirs et préparation aux examens en petits groupes.")}
-                </p>
-              </div>
-              <div className="rounded-xl bg-white/95 p-3.5 shadow-sm ring-1 ring-slate-200/80 backdrop-blur-xs sm:p-4">
-                <p className="text-xs font-bold text-slate-900 sm:text-sm">
-                  {t("Dès 4 ans")}
-                </p>
-                <p className="mt-1 text-[11px] leading-normal text-slate-500 sm:text-xs sm:leading-relaxed">
-                  {t("Éveil, douceur et premières bases dans un cadre adapté aux tout-petits.")}
-                </p>
-              </div>
-              <div className="rounded-xl bg-white/95 p-3.5 shadow-sm ring-1 ring-slate-200/80 backdrop-blur-xs sm:p-4">
-                <p className="text-xs font-bold text-slate-900 sm:text-sm">
-                  {t("Apprentissage du Coran")}
-                </p>
-                <p className="mt-1 text-[11px] leading-normal text-slate-500 sm:text-xs sm:leading-relaxed">
-                  {t("Mémorisation, récitation et valeurs spirituelles à un rythme adapté.")}
-                </p>
-              </div>
+              {focusAreas.map((area) => (
+                <div
+                  key={area.title}
+                  className={`rounded-xl p-3.5 shadow-sm ring-1 backdrop-blur-xs sm:p-4 ${
+                    area.featured
+                      ? "bg-emerald-50/90 ring-emerald-200"
+                      : "bg-white/95 ring-slate-200/80"
+                  }`}
+                >
+                  <p className="text-xs font-bold text-slate-900 sm:text-sm">
+                    {t(area.title)}
+                  </p>
+                  <p className="mt-1 text-[11px] leading-normal text-slate-500 sm:text-xs sm:leading-relaxed">
+                    {t(area.description)}
+                  </p>
+                  {area.featured && (
+                    <span className="mt-2 inline-flex text-[10px] font-bold text-emerald-700 sm:text-[11px]">
+                      {t("À l'honneur")}
+                    </span>
+                  )}
+                </div>
+              ))}
             </div>
           </div>
 
@@ -111,7 +132,7 @@ const Hero = () => {
 
                   <div className="relative z-10 flex flex-col items-center">
                     <span className="rounded-lg bg-white/15 px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider backdrop-blur-xs sm:px-3 sm:text-xs">
-                      {t("Savoir • Éveil • Coran")}
+                      {t("Coran • Préscolaire • Soutien scolaire")}
                     </span>
                     <p className="mt-2.5 text-lg font-bold leading-snug sm:mt-4 sm:text-2xl">
                       {t("Un cadre rassurant pour les enfants et les parents")}

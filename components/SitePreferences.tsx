@@ -17,21 +17,29 @@ const arabicTranslations: Record<string, string> = {
   Programmes: "البرامج",
   Contact: "اتصل بنا",
   "S'inscrire": "التسجيل",
-  "Savoir • Éveil • Coran": "العلم • تنمية المهارات • القرآن",
+  "Savoir • Éveil • Coran": "القرآن • التمهيدي • الدعم المدرسي",
+  "Coran • Préscolaire • Soutien scolaire":
+    "القرآن • التمهيدي • الدعم المدرسي",
   "École privée • Soutien scolaire, éveil dès 4 ans & Coran":
-    "مدرسة خاصة • دعم دراسي، تنمية المهارات من 4 سنوات والقرآن",
+    "مدرسة خاصة • تعلم القرآن والتمهيدي والدعم المدرسي",
+  "École privée • Apprentissage du Coran, préscolaire & soutien scolaire":
+    "مدرسة خاصة • تعلم القرآن والتمهيدي والدعم المدرسي",
   "Grandir et réussir ensemble avec": "لننمو وننجح معًا مع",
   Basma: "بصمة",
   "Un espace éducatif bienveillant et structuré dédié aux cours de soutien, à l'éveil des plus jeunes dès l'âge de 4 ans et à l'apprentissage du Coran, avec un suivi attentif de chaque enfant.":
-    "فضاء تربوي داعم ومنظم للدروس الخصوصية وتنمية مهارات الأطفال ابتداءً من سن الرابعة وتعلم القرآن، مع متابعة دقيقة لكل طفل.",
+    "فضاء تربوي داعم يضع تعلم القرآن في المقام الأول، يليه التمهيدي من سن الرابعة ثم الدعم المدرسي، مع متابعة دقيقة لكل طفل.",
+  "Un cadre éducatif bienveillant où l'apprentissage du Coran est au cœur du projet, suivi du préscolaire dès 4 ans et du soutien scolaire.":
+    "بيئة تربوية داعمة تضع تعلم القرآن في صميم رسالتها، يليه التعليم التمهيدي من سن الرابعة ثم الدعم المدرسي.",
   "Nos programmes": "برامجنا",
   "Cours de soutien": "دروس الدعم",
+  "Préscolaire • dès 4 ans": "التمهيدي • ابتداءً من 4 سنوات",
   "Remise à niveau, devoirs et préparation aux examens en petits groupes.":
     "مراجعة الدروس والواجبات والتحضير للامتحانات ضمن مجموعات صغيرة.",
   "Dès 4 ans": "ابتداءً من 4 سنوات",
   "Éveil, douceur et premières bases dans un cadre adapté aux tout-petits.":
     "تنمية المهارات والتعلم الأول في بيئة مناسبة للصغار.",
   "Apprentissage du Coran": "تعلم القرآن",
+  "À l'honneur": "في الصدارة",
   "Mémorisation, récitation et valeurs spirituelles à un rythme adapté.":
     "الحفظ والتلاوة والقيم الروحية وفق وتيرة مناسبة.",
   "Un cadre rassurant pour les enfants et les parents":
@@ -61,11 +69,15 @@ const arabicTranslations: Record<string, string> = {
   "Vous souhaitez inscrire votre enfant ou connaître les horaires ?":
     "هل ترغبون في تسجيل طفلكم أو معرفة المواعيد؟",
   "Contactez l'équipe de Basma pour vérifier les places disponibles en soutien scolaire, dès 4 ans ou pour l'apprentissage du Coran.":
-    "تواصلوا مع فريق بصمة للاستفسار عن الأماكن المتاحة للدعم الدراسي أو تنمية المهارات من سن الرابعة أو تعلم القرآن.",
+    "تواصلوا مع فريق بصمة للاستفسار عن تعلم القرآن أولًا، ثم التمهيدي من سن الرابعة ودروس الدعم المدرسي.",
+  "Contactez l'équipe de Basma pour le Coran en priorité, le préscolaire dès 4 ans et les cours de soutien scolaire.":
+    "تواصلوا مع فريق بصمة للاستفسار عن تعلم القرآن أولًا، ثم التعليم التمهيدي من سن الرابعة ودروس الدعم المدرسي.",
   "S'inscrire / Contacter": "التسجيل / اتصل بنا",
   Inscription: "التسجيل",
   "École privée de soutien scolaire, éveil dès 4 ans et apprentissage du Coran.":
-    "مدرسة خاصة للدعم الدراسي وتنمية المهارات من سن الرابعة وتعلم القرآن.",
+    "مدرسة خاصة تضع تعلم القرآن في المقام الأول، يليه التمهيدي ثم الدعم المدرسي.",
+  "École privée mettant à l'honneur l'apprentissage du Coran, le préscolaire et le soutien scolaire.":
+    "مدرسة خاصة تضع تعلم القرآن في الصدارة، يليه التعليم التمهيدي ثم الدعم المدرسي.",
   "Tous droits réservés.": "جميع الحقوق محفوظة.",
   "Catalogue des formations": "دليل البرامج التعليمية",
   "Nos Programmes Éducatifs": "برامجنا التعليمية",
@@ -91,7 +103,9 @@ const arabicTranslations: Record<string, string> = {
   "Venez nous rencontrer ou posez vos questions":
     "زورونا أو أرسلوا استفساراتكم",
   "Notre équipe vous accueille pour vous renseigner sur les cours de soutien, l'éveil dès 4 ans et l'apprentissage du Coran.":
-    "فريقنا في خدمتكم للإجابة عن استفساراتكم حول دروس الدعم وتنمية المهارات من سن الرابعة وتعلم القرآن.",
+    "فريقنا في خدمتكم للاستفسار عن تعلم القرآن أولًا، ثم التمهيدي من سن الرابعة ودروس الدعم المدرسي.",
+  "Notre équipe vous accueille pour le Coran en priorité, le préscolaire dès 4 ans et les cours de soutien scolaire.":
+    "فريقنا في خدمتكم للاستفسار عن تعلم القرآن أولًا، ثم التعليم التمهيدي من سن الرابعة ودروس الدعم المدرسي.",
   Téléphone: "الهاتف",
   "Horaires d'accueil": "ساعات الاستقبال",
   "Sam – Jeu : 08h30 – 18h00": "السبت – الخميس: 08:30 – 18:00",
@@ -187,6 +201,170 @@ const arabicTranslations: Record<string, string> = {
   "Mémorisation et révision encadrées": "حفظ ومراجعة بإشراف",
   "Bases de lecture et prononciation": "أساسيات القراءة والنطق",
   "Éducation aux valeurs et au comportement": "تعزيز القيم والسلوك الحسن",
+  "Changer la langue en français": "تغيير اللغة إلى الفرنسية",
+  "Switch language to Arabic": "التبديل إلى اللغة العربية",
+  "Changer la langue en arabe": "تغيير اللغة إلى العربية",
+  "Activer le mode clair": "تفعيل الوضع الفاتح",
+  "Activer le mode sombre": "تفعيل الوضع الداكن",
+  "Fermer le menu": "إغلاق القائمة",
+  "Ouvrir le menu": "فتح القائمة",
+  "Horaires": "المواعيد",
+  "Espace de gestion •": "لوحة الإدارة •",
+  Administrateur: "المسؤول",
+  Administration: "الإدارة",
+  "Tableau de bord": "لوحة التحكم",
+  "Pré-inscriptions": "طلبات التسجيل",
+  "Élèves inscrits": "الطلاب المسجلون",
+  Messages: "الرسائل",
+  "Voir le site public": "العودة إلى الموقع",
+  "Se déconnecter": "تسجيل الخروج",
+  "Déconnexion...": "جارٍ تسجيل الخروج...",
+  "Menu ☰": "القائمة ☰",
+  "Changer de langue": "تغيير اللغة",
+  "Connexion en cours...": "جارٍ تسجيل الدخول...",
+  "Se connecter": "تسجيل الدخول",
+  "Administration Basma": "إدارة بصمة",
+  "Accès réservé à la direction de l'école": "الدخول مخصص لإدارة المدرسة",
+  "Adresse email": "البريد الإلكتروني",
+  "Mot de passe": "كلمة المرور",
+  Masquer: "إخفاء",
+  Afficher: "إظهار",
+  "Retour au site public": "العودة إلى الموقع",
+  Chargement: "جارٍ التحميل...",
+  "Email ou mot de passe incorrect.": "البريد الإلكتروني أو كلمة المرور غير صحيحة.",
+  "Impossible de contacter le serveur. Réessayez.":
+    "تعذر الاتصال بالخادم. حاولوا مرة أخرى.",
+  "Authentication required.": "يرجى تسجيل الدخول للمتابعة.",
+  "Invalid or expired session.": "انتهت صلاحية الجلسة. يرجى تسجيل الدخول مجددًا.",
+  "Admin access required.": "يتطلب هذا الإجراء صلاحية المسؤول.",
+  "Suivi des pré-inscriptions et des élèves de l'école Basma.":
+    "متابعة طلبات التسجيل والطلاب في مدرسة بصمة.",
+  Actualiser: "تحديث",
+  "Voir tout": "عرض الكل",
+  "Fermer la notification": "إغلاق الإشعار",
+  "Dernières demandes d'inscription": "أحدث طلبات التسجيل",
+  "Gérer toutes les inscriptions →": "إدارة جميع طلبات التسجيل ←",
+  "Demandes en attente": "طلبات قيد الانتظار",
+  "À rappeler rapidement": "ينبغي معاودة الاتصال قريبًا",
+  "Élèves validés": "الطلاب المقبولون",
+  "Inscriptions confirmées": "طلبات تسجيل مؤكدة",
+  "Programme Coran": "برنامج القرآن",
+  "Demandes enregistrées": "طلبات مسجلة",
+  "Éveil dès 4 ans": "تنمية المهارات من سن 4 سنوات",
+  "Tout-petits inscrits": "الأطفال الصغار المسجلون",
+  Actif: "نشط",
+  "Traitez les demandes reçues via le formulaire d'inscription et suivez l'avancement des rappels parents.":
+    "عالجوا الطلبات الواردة عبر نموذج التسجيل وتابعوا التواصل مع أولياء الأمور.",
+  "Impossible de charger les pré-inscriptions.":
+    "تعذر تحميل طلبات التسجيل.",
+  "Impossible de mettre à jour le statut.":
+    "تعذر تحديث الحالة.",
+  "Erreur lors de la mise à jour du statut.":
+    "حدث خطأ أثناء تحديث الحالة.",
+  "Statut de": "حالة",
+  "Messages de contact": "رسائل التواصل",
+  "Questions reçues depuis le formulaire de contact du site.":
+    "الاستفسارات الواردة من نموذج التواصل على الموقع.",
+  "Tout marquer comme lu": "تحديد الكل كمقروء",
+  "Rechercher un expéditeur, numéro ou mot-clé...":
+    "ابحثوا عن مرسل أو رقم هاتف أو كلمة...",
+  "Tous": "الكل",
+  "Non lus": "غير مقروءة",
+  "Lus": "مقروءة",
+  "Aucun message dans cette catégorie.": "لا توجد رسائل في هذه الفئة.",
+  "Non lu": "غير مقروء",
+  Lu: "مقروء",
+  "Sujet :": "الموضوع:",
+  "Reçu le": "تاريخ الاستلام",
+  "Appeler :": "اتصال:",
+  "Marquer comme non lu": "تحديد كغير مقروء",
+  "Marquer comme lu": "تحديد كمقروء",
+  "Supprimer le message": "حذف الرسالة",
+  "Sélectionnez un message à gauche pour le consulter.":
+    "اختاروا رسالة من القائمة لعرضها.",
+  "Impossible de charger les messages.": "تعذر تحميل الرسائل.",
+  "Mise à jour impossible.": "تعذر التحديث.",
+  "Erreur lors de la mise à jour.": "حدث خطأ أثناء التحديث.",
+  "Suppression impossible.": "تعذر الحذف.",
+  "Erreur lors de la suppression.": "حدث خطأ أثناء الحذف.",
+  "Action impossible.": "تعذر تنفيذ الإجراء.",
+  "Impossible de tout marquer comme lu.":
+    "تعذر تحديد جميع الرسائل كمقروءة.",
+  "Élèves inscrits & paiements mensuels": "الطلاب المسجلون والرسوم الشهرية",
+  "Ajoutez un élève sur place, suivez les groupes et mettez à jour les mensualités.":
+    "أضيفوا طالبًا جديدًا، وتابعوا المجموعات والرسوم الشهرية.",
+  "Mois de suivi des paiements": "شهر متابعة الرسوم",
+  "Fermer le formulaire": "إغلاق النموذج",
+  "+ Ajouter un élève": "+ إضافة طالب",
+  "Nouvel élève (inscription sur place)": "طالب جديد (تسجيل حضوري)",
+  "Ajout manuel": "إضافة يدوية",
+  "Nom et prénom *": "الاسم الكامل *",
+  "Ex : Salim Haddad": "مثال: سليم حداد",
+  "Sexe *": "الجنس *",
+  "Âge (ans) *": "العمر (بالسنوات) *",
+  "Ex : 9": "مثال: 9",
+  "Téléphone parent *": "هاتف ولي الأمر *",
+  "Programme *": "البرنامج *",
+  "Groupe / Créneau": "المجموعة / الموعد",
+  "Ex : Sam & Mar • 15h00": "مثال: السبت والثلاثاء • 15:00",
+  "Mensualité (DA)": "الرسوم الشهرية (دج)",
+  "Mensualité du mois déjà réglée": "تم دفع رسوم هذا الشهر",
+  Annuler: "إلغاء",
+  "Enregistrement...": "جارٍ الحفظ...",
+  "Enregistrer l'élève": "حفظ الطالب",
+  élèves: "طلاب",
+  "à jour de paiement": "سددوا الرسوم",
+  "Montant encaissé": "المبلغ المحصل",
+  "Paiements marqués comme payés": "الرسوم المسددة",
+  "Reste à encaisser": "المبلغ المتبقي",
+  "élève(s) en attente": "طالب بانتظار الدفع",
+  "Rechercher un élève ou un téléphone...":
+    "ابحثوا عن طالب أو رقم هاتف...",
+  "Tous les programmes": "جميع البرامج",
+  "Tous les paiements": "جميع المدفوعات",
+  Payé: "مدفوع",
+  "Programme & créneau": "البرنامج والموعد",
+  Mensualité: "الرسوم الشهرية",
+  Statut: "الحالة",
+  Paiement: "الدفع",
+  "Chargement des élèves...": "جارٍ تحميل الطلاب...",
+  "Aucun élève trouvé avec ces filtres.": "لا يوجد طلاب بهذه التصفية.",
+  "Marquer en attente": "تحديد كغير مدفوع",
+  "Marquer payé": "تحديد كمدفوع",
+  Supprimer: "حذف",
+  "À définir": "يُحدد لاحقًا",
+  "TBD": "يُحدد لاحقًا",
+  "Veuillez sélectionner un programme.": "يرجى اختيار برنامج.",
+  "Impossible de charger les élèves.": "تعذر تحميل الطلاب.",
+  "Erreur lors de l'ajout de l'élève.": "حدث خطأ أثناء إضافة الطالب.",
+  "Impossible d'enregistrer l'élève.": "تعذر حفظ الطالب.",
+  "Mise à jour du paiement impossible.": "تعذر تحديث حالة الدفع.",
+  "Erreur lors de la mise à jour du paiement.":
+    "حدث خطأ أثناء تحديث حالة الدفع.",
+  "Erreur lors de la suppression de l'élève.":
+    "حدث خطأ أثناء حذف الطالب.",
+  "Rechercher un élève, téléphone ou programme...":
+    "ابحثوا عن طالب أو هاتف أو برنامج...",
+  "Tous les statuts": "جميع الحالات",
+  "En attente": "قيد الانتظار",
+  Contacté: "تم التواصل",
+  Validé: "مقبول",
+  Annulé: "ملغى",
+  "Aucune pré-inscription trouvée.": "لا توجد طلبات تسجيل.",
+  "Âge / Sexe": "العمر / الجنس",
+  Élève: "الطالب",
+  Programme: "البرنامج",
+  Date: "التاريخ",
+  Action: "الإجراء",
+  ans: "سنوات",
+  Inconnu: "غير معروف",
+  DA: "دج",
+  "Aucun programme": "لا يوجد برنامج",
+  "non lu": "غير مقروء",
+  "non lus": "غير مقروءة",
+  "non lue": "غير مقروءة",
+  "Chargement...": "جارٍ التحميل...",
+  "Tous les niveaux": "جميع المستويات",
 };
 
 interface Preferences {
@@ -200,15 +378,14 @@ interface Preferences {
 
 const PreferencesContext = createContext<Preferences | null>(null);
 
-const DEFAULT_PREFERENCES = "fr|light";
+const DEFAULT_PREFERENCES = "ar|light";
 
 function getPreferencesSnapshot() {
   const saved = window.localStorage.getItem("basma-preferences");
   if (saved) return saved;
 
-  const language = window.localStorage.getItem("basma-language");
   const theme = window.localStorage.getItem("basma-theme");
-  return `${language === "ar" ? "ar" : "fr"}|${theme === "dark" ? "dark" : "light"}`;
+  return `ar|${theme === "dark" ? "dark" : "light"}`;
 }
 
 function subscribeToPreferences(onChange: () => void) {
@@ -256,6 +433,18 @@ export function SitePreferencesProvider({ children }: { children: ReactNode }) {
       t: (text: string) => {
         if (language !== "ar") return text;
         if (arabicTranslations[text]) return arabicTranslations[text];
+        const approval = text.match(
+          /^Inscription de (.+?)(?: \((.+)\))? marquée comme validée\.$/,
+        );
+        if (approval) {
+          return `تم اعتماد تسجيل ${approval[1]}${approval[2] ? ` في برنامج ${approval[2]}` : ""}.`;
+        }
+        const addedStudent = text.match(
+          /^Inscription validée et élève \((.+)\) ajouté dans \/admin\/eleves\.$/,
+        );
+        if (addedStudent) {
+          return `تم قبول تسجيل ${addedStudent[1]} وإضافة الطالب إلى قائمة الطلاب.`;
+        }
         if (text.startsWith("Mensualité : ")) {
           return `الرسوم الشهرية: ${text.slice(13).replace(/\sDA$/, " دج")}`;
         }

@@ -25,7 +25,7 @@ const Footer = () => {
               </span>
             </Link>
             <p className="mt-2 text-xs leading-relaxed text-slate-400">
-              <LocalizedText text="École privée de soutien scolaire, éveil dès 4 ans et apprentissage du Coran." />
+              <LocalizedText text="École privée mettant à l'honneur l'apprentissage du Coran, le préscolaire et le soutien scolaire." />
             </p>
           </div>
 

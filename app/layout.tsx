@@ -10,9 +10,9 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "Basma — École privée • Soutien scolaire, Éveil dès 4 ans & Coran",
+  title: "بصمة — مدرسة خاصة • القرآن، التمهيدي والدعم المدرسي",
   description:
-    "Un espace éducatif bienveillant et structuré dédié aux cours de soutien scolaire, à l'éveil dès 4 ans et à l'apprentissage du Coran.",
+    "مدرسة تضع تعلم القرآن في المقام الأول، يليه التعليم التمهيدي من سن الرابعة ثم دروس الدعم المدرسي.",
 };
 
 export default function RootLayout({
@@ -21,7 +21,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className="scroll-smooth">
+    <html lang="ar" dir="rtl" className="scroll-smooth">
       <body
         className={`${jakarta.variable} font-sans antialiased bg-slate-50 text-slate-900`}
       >

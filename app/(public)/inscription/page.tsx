@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useSearchParams } from "next/navigation";
 import IslamicPatternBg from "@/components/IslamicPatternBg";
 import { useSitePreferences } from "@/components/SitePreferences";
+import { sortProgramsByPriority } from "@/lib/programOrder";
 
 interface Program {
   _id: string;
@@ -19,8 +20,6 @@ interface FormData {
   phone: string;
   program: string; // Contiendra le slug (ou l'_id selon ton backend)
 }
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
 
 function InscriptionForm() {
   const { t } = useSitePreferences();
@@ -50,12 +49,10 @@ function InscriptionForm() {
 
     async function fetchPrograms() {
       try {
-        const res = await fetch(`${API_URL}/api/programs`, {
-          signal: controller.signal,
-        });
+        const res = await fetch("/api/programs", { signal: controller.signal });
         if (!res.ok) throw new Error("Erreur de chargement");
         const data = (await res.json()) as Program[];
-        setPrograms(data);
+        setPrograms(sortProgramsByPriority(data));
       } catch (err) {
         if (err instanceof DOMException && err.name === "AbortError") return;
         setError("Impossible de charger la liste des programmes.");
@@ -96,7 +93,7 @@ function InscriptionForm() {
     const selectedProgram = programs.find((p) => p.slug === formData.program);
 
     try {
-      const res = await fetch(`${API_URL}/api/inscriptions`, {
+      const res = await fetch("/api/inscriptions", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",

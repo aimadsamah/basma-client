@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useState } from "react";
 import StatsCards from "@/components/admin/StatsCards";
 import InscriptionsTable from "@/components/admin/InscriptionsTable";
+import { useSitePreferences } from "@/components/SitePreferences";
 import { InscriptionRequest, InscriptionStatus } from "@/types/admin";
 
 type ApiInscriptionStatus = "pending" | "contacted" | "approved" | "cancelled";
@@ -52,17 +53,20 @@ function normalizeStatus(status: string): InscriptionStatus {
   return API_TO_UI_STATUS[status] ?? "en_attente";
 }
 
-function formatDate(value: string) {
+function formatDate(value: string, isArabic: boolean) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleDateString("fr-DZ", {
+  return date.toLocaleDateString(isArabic ? "ar-DZ" : "fr-DZ", {
     day: "2-digit",
     month: "2-digit",
     year: "numeric",
   });
 }
 
-function normalizeInscription(item: ApiInscription): InscriptionRequest {
+function normalizeInscription(
+  item: ApiInscription,
+  isArabic: boolean,
+): InscriptionRequest {
   const normalizedGender =
     item.gender === "male"
       ? "garcon"
@@ -79,11 +83,12 @@ function normalizeInscription(item: ApiInscription): InscriptionRequest {
     program: item.programId?.slug || item.program,
     programLabel: item.programLabel || item.programId?.title || item.program,
     status: normalizeStatus(item.status),
-    createdAt: formatDate(item.createdAt),
+    createdAt: formatDate(item.createdAt, isArabic),
   };
 }
 
 export default function InscriptionsAdminPage() {
+  const { t, isArabic } = useSitePreferences();
   const [requests, setRequests] = useState<InscriptionRequest[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -105,7 +110,7 @@ export default function InscriptionsAdminPage() {
       }
 
       const data = (await res.json()) as ApiInscription[];
-      setRequests(data.map(normalizeInscription));
+      setRequests(data.map((item) => normalizeInscription(item, isArabic)));
     } catch (err: unknown) {
       if (err instanceof DOMException && err.name === "AbortError") return;
       setError(
@@ -116,7 +121,7 @@ export default function InscriptionsAdminPage() {
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [isArabic]);
 
   useEffect(() => {
     const controller = new AbortController();
@@ -184,11 +189,12 @@ export default function InscriptionsAdminPage() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-extrabold text-slate-900 sm:text-2xl">
-            Pré-inscriptions
+            {t("Pré-inscriptions")}
           </h1>
           <p className="text-xs text-slate-500 sm:text-sm">
-            Traitez les demandes reçues via le formulaire d&apos;inscription et
-            suivez l&apos;avancement des rappels parents.
+            {t(
+              "Traitez les demandes reçues via le formulaire d'inscription et suivez l'avancement des rappels parents.",
+            )}
           </p>
         </div>
 
@@ -198,20 +204,20 @@ export default function InscriptionsAdminPage() {
           disabled={loading}
           className="self-start rounded-xl border border-slate-300 bg-white px-4 py-2 text-xs font-semibold text-slate-700 transition hover:border-slate-400 disabled:opacity-60 sm:self-auto"
         >
-          Actualiser
+          {t("Actualiser")}
         </button>
       </div>
 
       {/* Erreur réseau / auth */}
       {error && (
         <div className="flex items-center justify-between gap-4 rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-xs font-medium text-red-700 sm:text-sm">
-          <span>{error}</span>
+          <span>{t(error)}</span>
           <button
             type="button"
             onClick={() => void loadInscriptions()}
             className="shrink-0 rounded-lg bg-red-700 px-3 py-1 text-xs font-semibold text-white hover:bg-red-800"
           >
-            Réessayer
+            {t("Réessayer")}
           </button>
         </div>
       )}
@@ -224,7 +230,7 @@ export default function InscriptionsAdminPage() {
             type="button"
             onClick={() => setFeedback(null)}
             className="text-emerald-700 hover:text-emerald-950"
-            aria-label="Fermer la notification"
+            aria-label={t("Fermer la notification")}
           >
             ✕
           </button>

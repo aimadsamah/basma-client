@@ -1,10 +1,12 @@
 import { InscriptionRequest } from "@/types/admin";
+import { useSitePreferences } from "@/components/SitePreferences";
 
 interface StatsCardsProps {
   requests: InscriptionRequest[];
 }
 
 const StatsCards = ({ requests }: StatsCardsProps) => {
+  const { t } = useSitePreferences();
   const pendingCount = requests.filter((r) => r.status === "en_attente").length;
   const validatedCount = requests.filter((r) => r.status === "valide").length;
   const coranCount = requests.filter((r) => r.program.includes("coran")).length;
@@ -45,17 +47,19 @@ const StatsCards = ({ requests }: StatsCardsProps) => {
           className="rounded-2xl border border-slate-200/90 bg-white p-5 shadow-2xs"
         >
           <div className="flex items-center justify-between">
-            <p className="text-xs font-semibold text-slate-500">{stat.label}</p>
+            <p className="text-xs font-semibold text-slate-500">
+              {t(stat.label)}
+            </p>
             <span
               className={`rounded-lg border px-2 py-0.5 text-[11px] font-bold ${stat.accent}`}
             >
-              Actif
+              {t("Actif")}
             </span>
           </div>
           <p className="mt-3 text-3xl font-extrabold text-slate-900">
             {stat.value}
           </p>
-          <p className="mt-1 text-xs text-slate-500">{stat.subtext}</p>
+          <p className="mt-1 text-xs text-slate-500">{t(stat.subtext)}</p>
         </div>
       ))}
     </div>

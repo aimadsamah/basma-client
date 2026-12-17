@@ -1,5 +1,6 @@
 import Link from "next/link";
 import LocalizedText from "./LocalizedText";
+import { getProgramPriority, sortProgramsByPriority } from "@/lib/programOrder";
 
 interface ApiProgram {
   _id?: string;
@@ -26,16 +27,16 @@ const API_URL = process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000";
 
 const fallbackPrograms: ProgramCardItem[] = [
   {
-    id: "soutien",
-    slug: "soutien-primaire",
-    badge: "Primaire • CEM • Lycée",
-    title: "Cours de soutien scolaire",
+    id: "coran",
+    slug: "coran",
+    badge: "Tous niveaux",
+    title: "Apprentissage du Coran",
     description:
-      "Un accompagnement régulier pour consolider les acquis, comprendre ses leçons et aborder les contrôles et examens avec sérénité.",
+      "Un enseignement progressif et respectueux du rythme de chacun pour favoriser une mémorisation durable, une bonne récitation et de belles valeurs.",
     highlights: [
-      "Explication claire des notions clés",
-      "Aide aux devoirs et méthodologie",
-      "Groupes à effectif maîtrisé",
+      "Mémorisation et révision encadrées",
+      "Bases de lecture et prononciation",
+      "Éducation aux valeurs et au comportement",
     ],
   },
   {
@@ -52,16 +53,16 @@ const fallbackPrograms: ProgramCardItem[] = [
     ],
   },
   {
-    id: "coran",
-    slug: "coran",
-    badge: "Tous niveaux",
-    title: "Apprentissage du Coran",
+    id: "soutien",
+    slug: "soutien-primaire",
+    badge: "Primaire • CEM • Lycée",
+    title: "Cours de soutien scolaire",
     description:
-      "Un enseignement progressif et respectueux du rythme de chacun pour favoriser une mémorisation durable, une bonne récitation et de belles valeurs.",
+      "Un accompagnement régulier pour consolider les acquis, comprendre ses leçons et aborder les contrôles et examens avec sérénité.",
     highlights: [
-      "Mémorisation et révision encadrées",
-      "Bases de lecture et prononciation",
-      "Éducation aux valeurs et au comportement",
+      "Explication claire des notions clés",
+      "Aide aux devoirs et méthodologie",
+      "Groupes à effectif maîtrisé",
     ],
   },
 ];
@@ -115,28 +116,36 @@ async function getPrograms(): Promise<ProgramCardItem[]> {
       return fallbackPrograms;
     }
 
-    return data.map((item, idx) => {
-      const fallback = fallbackPrograms[idx % fallbackPrograms.length];
-      const highlights =
-        Array.isArray(item.highlights) && item.highlights.length > 0
-          ? item.highlights
-          : [
-              ...(item.schedule ? [`Créneau : ${item.schedule}`] : []),
-              ...(typeof item.monthlyFee === "number"
-                ? [`Mensualité : ${item.monthlyFee.toLocaleString("fr-FR")} DA`]
-                : []),
-              ...fallback.highlights.slice(0, 1),
-            ];
+    return sortProgramsByPriority(
+      data.map((item, idx) => {
+        const priority = getProgramPriority(item);
+        const fallback =
+          fallbackPrograms.find(
+            (program) => getProgramPriority(program) === priority,
+          ) ?? fallbackPrograms[idx % fallbackPrograms.length];
+        const highlights =
+          Array.isArray(item.highlights) && item.highlights.length > 0
+            ? item.highlights
+            : [
+                ...(item.schedule ? [`Créneau : ${item.schedule}`] : []),
+                ...(typeof item.monthlyFee === "number"
+                  ? [
+                      `Mensualité : ${item.monthlyFee.toLocaleString("fr-FR")} DA`,
+                    ]
+                  : []),
+                ...fallback.highlights.slice(0, 1),
+              ];
 
-      return {
-        id: item._id || item.slug || `prog-${idx}`,
-        slug: item.slug || fallback.slug,
-        badge: item.badge || item.level || fallback.badge,
-        title: item.title || fallback.title,
-        description: item.description || fallback.description,
-        highlights,
-      };
-    });
+        return {
+          id: item._id || item.slug || `prog-${idx}`,
+          slug: item.slug || fallback.slug,
+          badge: item.badge || item.level || fallback.badge,
+          title: item.title || fallback.title,
+          description: item.description || fallback.description,
+          highlights,
+        };
+      }),
+    );
   } catch {
     return fallbackPrograms;
   }
@@ -168,15 +177,20 @@ const ProgrammesOverview = async () => {
         <div className="mt-10 grid grid-cols-1 gap-5 md:grid-cols-3 lg:gap-7">
           {programs.map((program, idx) => {
             const accent = accents[idx % accents.length];
+            const isFeatured = getProgramPriority(program) === 0;
 
             return (
               <article
                 key={program.id}
                 id={program.slug}
-                className="group flex flex-col justify-between rounded-2xl border border-slate-200/90 bg-slate-50/60 p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 sm:p-6"
+                className={`group flex flex-col justify-between rounded-2xl border p-5 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:bg-white hover:shadow-xl hover:shadow-slate-900/5 sm:p-6 ${
+                  isFeatured
+                    ? "border-emerald-300 bg-emerald-50/60 ring-1 ring-emerald-200/70"
+                    : "border-slate-200/90 bg-slate-50/60"
+                }`}
               >
                 <div>
-                  <div className="flex items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
                     <span
                       className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 text-[11px] font-semibold ${accent.accentClasses}`}
                     >
@@ -185,6 +199,11 @@ const ProgrammesOverview = async () => {
                       />
                       <LocalizedText text={program.badge} />
                     </span>
+                    {isFeatured && (
+                      <span className="text-[11px] font-bold text-emerald-700">
+                        <LocalizedText text="À l'honneur" />
+                      </span>
+                    )}
                   </div>
 
                   <h3 className="mt-4 text-lg font-bold text-slate-900 transition-colors group-hover:text-emerald-700 sm:text-xl">
@@ -257,7 +276,7 @@ const ProgrammesOverview = async () => {
               <LocalizedText text="Vous souhaitez inscrire votre enfant ou connaître les horaires ?" />
             </h3>
             <p className="mt-1.5 text-xs leading-relaxed text-emerald-100 sm:text-sm">
-              <LocalizedText text="Contactez l'équipe de Basma pour vérifier les places disponibles en soutien scolaire, dès 4 ans ou pour l'apprentissage du Coran." />
+              <LocalizedText text="Contactez l'équipe de Basma pour le Coran en priorité, le préscolaire dès 4 ans et les cours de soutien scolaire." />
             </p>
           </div>
 

@@ -105,7 +105,7 @@ const ContactPage = () => {
             {t("Venez nous rencontrer ou posez vos questions")}
           </h1>
           <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-base">
-            {t("Notre équipe vous accueille pour vous renseigner sur les cours de soutien, l'éveil dès 4 ans et l'apprentissage du Coran.")}
+            {t("Notre équipe vous accueille pour le Coran en priorité, le préscolaire dès 4 ans et les cours de soutien scolaire.")}
           </p>
         </div>
 
