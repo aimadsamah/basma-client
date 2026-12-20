@@ -22,6 +22,7 @@ const Navbar = () => {
   const navLinks = [
     { name: t("Accueil"), href: "/" },
     { name: t("Programmes"), href: "/programmes" },
+    { name: t("Photos"), href: "/photos" },
     { name: t("Contact"), href: "/contact" },
   ];
 

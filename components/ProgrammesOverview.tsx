@@ -8,6 +8,8 @@ interface ApiProgram {
   title?: string;
   badge?: string;
   level?: string;
+  category?: string;
+  ageRange?: string;
   description?: string;
   highlights?: string[];
   schedule?: string;
@@ -139,7 +141,8 @@ async function getPrograms(): Promise<ProgramCardItem[]> {
         return {
           id: item._id || item.slug || `prog-${idx}`,
           slug: item.slug || fallback.slug,
-          badge: item.badge || item.level || fallback.badge,
+          badge:
+            item.category || item.ageRange || item.badge || item.level || fallback.badge,
           title: item.title || fallback.title,
           description: item.description || fallback.description,
           highlights,

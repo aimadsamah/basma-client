@@ -15,6 +15,8 @@ type Theme = "light" | "dark";
 const arabicTranslations: Record<string, string> = {
   Accueil: "الرئيسية",
   Programmes: "البرامج",
+  Photos: "الصور",
+  "Voir toutes les photos": "عرض جميع الصور",
   Contact: "اتصل بنا",
   "S'inscrire": "التسجيل",
   "Savoir • Éveil • Coran": "القرآن • التمهيدي • الدعم المدرسي",
@@ -31,6 +33,74 @@ const arabicTranslations: Record<string, string> = {
   "Un cadre éducatif bienveillant où l'apprentissage du Coran est au cœur du projet, suivi du préscolaire dès 4 ans et du soutien scolaire.":
     "بيئة تربوية داعمة تضع تعلم القرآن في صميم رسالتها، يليه التعليم التمهيدي من سن الرابعة ثم الدعم المدرسي.",
   "Nos programmes": "برامجنا",
+  "La vie à l'école": "الحياة في المدرسة",
+  "Nos activités en images": "أنشطتنا بالصور",
+  "Découvrez quelques moments de la vie de nos élèves.":
+    "اكتشفوا بعض لحظات الحياة المدرسية لطلابنا.",
+  "La galerie de photos est momentanément indisponible.":
+    "معرض الصور غير متاح مؤقتًا.",
+  "Photos des activités": "صور الأنشطة المدرسية",
+  "Gestion des programmes": "إدارة البرامج",
+  "Créez, modifiez ou retirez les programmes affichés sur le site.":
+    "أنشئوا البرامج المعروضة على الموقع أو عدّلوها أو احذفوها.",
+  "+ Nouveau programme": "+ برنامج جديد",
+  "Modifier le programme": "تعديل البرنامج",
+  "Créer un programme": "إنشاء برنامج",
+  Titre: "العنوان",
+  "Identifiant (slug)": "المعرّف (slug)",
+  "Utilisez des minuscules, chiffres et tirets.":
+    "استخدموا الأحرف الصغيرة والأرقام والشرطات فقط.",
+  Catégorie: "الفئة",
+  "Tranche d'âge": "الفئة العمرية",
+  "Tarif mensuel (DA)": "الرسوم الشهرية (دج)",
+  Description: "الوصف",
+  "Points forts (un par ligne)": "المميزات (ميزة واحدة في كل سطر)",
+  "Programme actif et visible sur le site": "برنامج نشط ومرئي على الموقع",
+  Enregistrer: "حفظ",
+  "Aucun programme. Créez votre premier programme.":
+    "لا توجد برامج. أنشئوا أول برنامج.",
+  Inactif: "غير نشط",
+  Modifier: "تعديل",
+  "Suppression...": "جارٍ الحذف...",
+  "Le programme a été modifié.": "تم تعديل البرنامج.",
+  "Le programme a été créé.": "تم إنشاء البرنامج.",
+  "Le programme a été supprimé.": "تم حذف البرنامج.",
+  "Ajoutez des photos des activités de l'école. Elles apparaîtront sur la page d'accueil.":
+    "أضيفوا صورًا لأنشطة المدرسة لتظهر على الصفحة الرئيسية.",
+  "Légende de la photo": "وصف الصورة",
+  "Ex. Atelier de lecture": "مثال: ورشة القراءة",
+  "Photo (JPEG, PNG ou WebP, 4 Mo maximum)":
+    "الصورة (JPEG أو PNG أو WebP، بحد أقصى 4 ميغابايت)",
+  "Aperçu de la photo sélectionnée": "معاينة الصورة المحددة",
+  "Aperçu de la photo": "معاينة الصورة",
+  "Ajout...": "جارٍ الإضافة...",
+  "Ajouter la photo": "إضافة الصورة",
+  "Photos publiées": "الصور المنشورة",
+  "Aucune photo n'a encore été ajoutée.": "لم تتم إضافة أي صور بعد.",
+  "Impossible de charger les photos.": "تعذر تحميل الصور.",
+  "Choisissez une image au format JPEG, PNG ou WebP.":
+    "اختاروا صورة بصيغة JPEG أو PNG أو WebP.",
+  "La photo doit faire 4 Mo maximum.": "يجب ألا يتجاوز حجم الصورة 4 ميغابايت.",
+  "Impossible de lire la photo sélectionnée.":
+    "تعذرت قراءة الصورة المحددة.",
+  "Impossible de lire la photo.": "تعذرت قراءة الصورة.",
+  "Sélectionnez une photo avant de l'ajouter.":
+    "اختاروا صورة قبل إضافتها.",
+  "Impossible d'ajouter la photo.": "تعذرت إضافة الصورة.",
+  "Erreur lors de l'ajout de la photo.": "حدث خطأ أثناء إضافة الصورة.",
+  "La photo a été ajoutée à la galerie.": "تمت إضافة الصورة إلى المعرض.",
+  "La photo a été supprimée.": "تم حذف الصورة.",
+  "Supprimer ce programme ?": "هل تريدون حذف هذا البرنامج؟",
+  "Supprimer cette photo ?": "هل تريدون حذف هذه الصورة؟",
+  "A program with this slug already exists.":
+    "يوجد برنامج بهذا المعرّف بالفعل.",
+  "Invalid program ID.": "معرّف البرنامج غير صالح.",
+  "Program not found.": "البرنامج غير موجود.",
+  "Invalid photo ID.": "معرّف الصورة غير صالح.",
+  "Photo not found.": "الصورة غير موجودة.",
+  "Invalid image data.": "بيانات الصورة غير صالحة.",
+  "The image must be a valid JPEG, PNG, or WebP file under 4 MB.":
+    "يجب أن تكون الصورة بصيغة JPEG أو PNG أو WebP وألا يتجاوز حجمها 4 ميغابايت.",
   "Cours de soutien": "دروس الدعم",
   "Préscolaire • dès 4 ans": "التمهيدي • ابتداءً من 4 سنوات",
   "Remise à niveau, devoirs et préparation aux examens en petits groupes.":
