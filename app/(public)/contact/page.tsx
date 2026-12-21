@@ -105,7 +105,9 @@ const ContactPage = () => {
             {t("Venez nous rencontrer ou posez vos questions")}
           </h1>
           <p className="mt-2 text-xs leading-relaxed text-slate-600 sm:text-base">
-            {t("Notre équipe vous accueille pour le Coran en priorité, le préscolaire dès 4 ans et les cours de soutien scolaire.")}
+            {t(
+              "Notre équipe vous accueille pour le Coran en priorité, le préscolaire dès 4 ans et les cours de soutien scolaire.",
+            )}
           </p>
         </div>
 
@@ -173,7 +175,9 @@ const ContactPage = () => {
                 {t("Envoyer un message")}
               </h2>
               <p className="mt-1 text-xs text-slate-500">
-                {t("Une question sur les tarifs, les niveaux ou les créneaux ?")}
+                {t(
+                  "Une question sur les tarifs, les niveaux ou les créneaux ?",
+                )}
               </p>
 
               {isSubmitted ? (
@@ -262,7 +266,9 @@ const ContactPage = () => {
                       id="contactMessage"
                       rows={4}
                       required
-                      placeholder={t("Précisez votre demande (niveau scolaire, âge de l'enfant, horaires souhaités...)")}
+                      placeholder={t(
+                        "Précisez votre demande (niveau scolaire, âge de l'enfant, horaires souhaités...)",
+                      )}
                       value={formData.message}
                       onChange={(e) =>
                         setFormData({ ...formData, message: e.target.value })
@@ -291,7 +297,7 @@ const ContactPage = () => {
             <div className="relative h-72 w-full bg-slate-100 sm:h-96 lg:h-full lg:min-h-[380px]">
               <iframe
                 title={t("Localisation de l'école Basma sur Google Maps")}
-                src="https://www.google.com/maps?q=36.3650,6.6147&hl=fr&z=15&output=embed"
+                src="https://www.google.com/maps/embed?pb=!1m17!1m12!1m3!1d3196.743048494543!2d5.842738074581316!3d36.75273827037541!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m2!1m1!2zMzbCsDQ1JzA5LjgiTiA1wrA1MCc0My4xIkU!5e0!3m2!1sfr!2sdz!4v1797811795172!5m2!1sfr!2sdz"
                 className="h-full w-full border-0"
                 loading="lazy"
                 referrerPolicy="no-referrer-when-downgrade"
